@@ -1,0 +1,16 @@
+<section class="mt-7">
+
+  @for (region of regions; track region) {
+    <button
+            class="btn btn-outline btn-accent mr-2 w-[100px] mx-4"
+            (click)="selectedRegion.set(region)"
+            [class.btn-soft]="selectedRegion() === region"
+    >{{ region }}</button>
+  }
+</section>
+
+<section class="mt-8">
+
+  <country-list [countries]="regionResource.value() ?? []" [errorMessage]="regionResource.error()"
+    [isEmpty]="regionResource.value()?.length === 0" [isLoading]="regionResource.isLoading()" />
+</section>

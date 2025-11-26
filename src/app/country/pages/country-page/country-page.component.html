@@ -1,0 +1,11 @@
+@if (countryResource.error()) {
+  <app-not-found/>
+}
+
+@if (countryResource.isLoading()) {
+  <span class="loading loading-spinner"></span>
+}
+
+@if (countryResource.hasValue()) {
+  <country-information-page [country]="countryResource.value()!"/>
+}
